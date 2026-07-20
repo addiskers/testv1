@@ -1,11 +1,17 @@
 import { cn } from "@/lib/utils";
 
-// Reusable Dograh wordmark. Theme-aware by default: the dark logo shows on light
-// surfaces and the light/cream logo shows on dark. Pass `inverse` to force the
-// light logo on an always-dark surface (e.g. the auth brand panel). Pass `mark`
-// to render the square logo mark instead of the full wordmark (e.g. the app
-// sidebar header). Height is controlled by the caller via className (e.g.
-// "h-7"); width stays auto so each lockup keeps its aspect ratio.
+// SuperVoice wordmark, rendered as a self-contained SVG (no image assets needed).
+// It scales exactly like an <img>: height is set by the caller via className (e.g.
+// "h-7") and width stays auto so each lockup keeps its aspect ratio.
+//
+// Theme-aware: the "Super" text uses `currentColor`, so it flips with the
+// surrounding text color (dark on light surfaces, light on dark). Pass `inverse`
+// to force the light treatment on an always-dark surface (e.g. the auth brand
+// panel). Pass `mark` to render just the square "SV" mark (e.g. the sidebar header).
+const ACCENT = "#6d5efc"; // SuperVoice brand accent (violet)
+const FONT =
+  "var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif";
+
 export function BrandLogo({
   className,
   inverse = false,
@@ -17,22 +23,64 @@ export function BrandLogo({
 }) {
   if (mark) {
     return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img src="/dograh-mark.png" alt="Dograh" className={cn("w-auto select-none", className)} />
+      <svg
+        viewBox="0 0 100 100"
+        role="img"
+        aria-label="SuperVoice"
+        className={cn("w-auto select-none", className)}
+      >
+        <rect width="100" height="100" rx="24" fill={ACCENT} />
+        <text
+          x="50"
+          y="52"
+          textAnchor="middle"
+          dominantBaseline="central"
+          fontFamily={FONT}
+          fontSize="48"
+          fontWeight="800"
+          fill="#ffffff"
+        >
+          SV
+        </text>
+      </svg>
     );
   }
-  if (inverse) {
-    return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img src="/dograh-logo-inverse.png" alt="Dograh" className={cn("w-auto select-none", className)} />
-    );
-  }
+
+  const superFill = inverse ? "#ffffff" : "currentColor";
   return (
-    <>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/dograh-logo.png" alt="Dograh" className={cn("block w-auto select-none dark:hidden", className)} />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/dograh-logo-inverse.png" alt="Dograh" className={cn("hidden w-auto select-none dark:block", className)} />
-    </>
+    <svg
+      viewBox="0 0 460 100"
+      role="img"
+      aria-label="SuperVoice"
+      className={cn("block w-auto select-none", className)}
+    >
+      <rect x="2" y="10" width="80" height="80" rx="20" fill={ACCENT} />
+      <text
+        x="42"
+        y="52"
+        textAnchor="middle"
+        dominantBaseline="central"
+        fontFamily={FONT}
+        fontSize="40"
+        fontWeight="800"
+        fill="#ffffff"
+      >
+        SV
+      </text>
+      <text
+        x="102"
+        y="52"
+        dominantBaseline="central"
+        fontFamily={FONT}
+        fontSize="52"
+        fontWeight="700"
+        letterSpacing="-1.5"
+        textLength="352"
+        lengthAdjust="spacingAndGlyphs"
+      >
+        <tspan fill={superFill}>Super</tspan>
+        <tspan fill={ACCENT}>Voice</tspan>
+      </text>
+    </svg>
   );
 }

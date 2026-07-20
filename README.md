@@ -1,6 +1,8 @@
-# Dograh AI
+# SuperVoice
 
-**The open-source, self-hostable alternative to Vapi & Retell** — build production voice agents with a drag-and-drop workflow builder. From zero to a working bot in under 2 minutes.
+**A self-hostable platform for building production voice agents** with a drag-and-drop workflow builder. From zero to a working bot in under 2 minutes.
+
+> Built on the open-source [Dograh](https://github.com/dograh-hq/dograh) platform (BSD 2-Clause).
 
 <p align="center">
   <a href="https://app.dograh.com">
